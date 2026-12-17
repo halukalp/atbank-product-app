@@ -14,6 +14,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class SecurityConfig extends WebSecurityConfigurerAdapter
 {
+    /*
+        Value annotaion'i sayesinde
+        application.properties'deki tanimlamalar ile
+        eslestirme kurulur.
+
+        Buradaki degisken username
+        oradaki service.security.secure-key-username key'ine karsilik gelen
+        value Haluk Alp ile eslesir:
+        String username = new String("Haluk Alp");
+     */
     @Value("${service.security.secure-key-username}")
     private String username;
 
