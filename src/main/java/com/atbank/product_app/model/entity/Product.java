@@ -11,6 +11,7 @@ import java.util.Date;
 @Entity
 public class Product
 {
+
     @GeneratedValue(strategy = GenerationType.IDENTITY, generator = "PRODUCTS_SEQUENCE")
     @Column(name = "PRODUCT_ID")
     @Id

@@ -1,5 +1,6 @@
 package com.atbank.product_app.controller;
 
+import com.atbank.product_app.model.document.ProductDocument;
 import com.atbank.product_app.model.entity.Product;
 import com.atbank.product_app.model.service.AbstractProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +32,30 @@ public class ProductController
     private AbstractProductService productService;
 
 
+    /*
+       or:
+
+       GET /api/product/search?q=kredi
+       (ada göre arama)
+
+       GET /api/product/search?q=kredi&category=Bireysel
+       (ada ve kategoriye göre arama, fiyata göre azalan sıralı)
+
+    */
+    @GetMapping("search")
+    public ResponseEntity<Object> search(
+            @RequestParam(name = "q") String query,
+            @RequestParam(name = "category", required = false) String category)
+    {
+        List<ProductDocument> results = (category != null && !category.trim().isEmpty())
+                ? productService.searchByNameAndCategoryOrderByPriceDesc(query, category)
+                : productService.searchByName(query);
+
+        return !results.isEmpty()
+                ? ResponseEntity.ok(results)
+                : new ResponseEntity<>("Matching products not found in Elasticsearch", HttpStatus.NOT_FOUND);
+    }
+
     @GetMapping("price")
     public ResponseEntity<Object> getAllOrderByPrice()
     {
@@ -42,7 +67,7 @@ public class ProductController
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Object>  deleteById(@PathVariable(name = "id") Integer productId)
+    public ResponseEntity<String>  deleteById(@PathVariable(name = "id") Integer productId)
     {
         Product product = productService.findById(productId);
 

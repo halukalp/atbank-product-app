@@ -16,7 +16,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter
 {
     /*
         Value annotaion'i sayesinde
-        application.properties'deki tanimlamalar ile
+        application-default.properties'deki tanimlamalar ile
         eslestirme kurulur.
 
         Buradaki degisken username
